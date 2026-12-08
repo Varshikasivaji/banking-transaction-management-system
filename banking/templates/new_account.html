@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Open account | LedgerLite{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p class="eyebrow">CUSTOMER SETUP</p><h1>Open a demo account</h1>
+  <p class="muted">Create a simulated customer account with an optional opening balance.</p>
+  <form method="post" class="panel form">
+    <label>Customer full name<input name="customer_name" required minlength="2" maxlength="80" placeholder="e.g. Asha Kumar"></label>
+    <label>Email address<input type="email" name="email" required maxlength="120" placeholder="asha@example.com"></label>
+    <label>Opening balance (₹)<input name="opening_amount" required value="0" inputmode="decimal" placeholder="0.00"></label>
+    <div class="actions"><button class="button" type="submit">Create account</button><a class="muted" href="{{ url_for('main.index') }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

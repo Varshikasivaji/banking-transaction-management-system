@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | LedgerLite{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">OVERVIEW</p><h1>Banking dashboard</h1><p class="muted">Manage demo accounts and review transaction activity.</p></div>
+  <a class="button" href="{{ url_for('main.new_account') }}">＋ Open account</a>
+</div>
+<section class="stats">
+  <div class="stat"><span>Total demo accounts</span><strong>{{ accounts|length }}</strong></div>
+  <div class="stat"><span>Combined account balance</span><strong>{{ total_balance|money }}</strong></div>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2>Customer accounts</h2><span class="muted">{{ accounts|length }} records</span></div>
+  {% if accounts %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Account number</th><th>Customer</th><th>Email</th><th>Balance</th><th></th></tr></thead>
+    <tbody>{% for account in accounts %}
+      <tr><td class="mono">{{ account.account_number }}</td><td>{{ account.customer_name }}</td><td>{{ account.email }}</td>
+      <td class="amount">{{ account.balance_paise|money }}</td><td><a href="{{ url_for('main.account_detail', account_id=account.id) }}">View →</a></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty"><h3>No accounts yet</h3><p>Create a demo customer account to get started.</p><a href="{{ url_for('main.new_account') }}">Create first account</a></div>{% endif %}
+</section>
+{% endblock %}
